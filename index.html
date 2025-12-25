@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith // Admin Dashboard</title>
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">Z</div>
+                <span>ZENITH</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-item active" data-target="overview">
+                    <i class="fas fa-shapes"></i> <span>Overview</span>
+                </div>
+                <div class="nav-item" data-target="analytics">
+                    <i class="fas fa-chart-pie"></i> <span>Analytics</span>
+                </div>
+                <div class="nav-item" data-target="customers">
+                    <i class="fas fa-user-group"></i> <span>Customers</span>
+                </div>
+                <div class="nav-item" data-target="messages">
+                    <i class="fas fa-comment-dots"></i> <span>Messages</span>
+                </div>
+                <div class="nav-item" data-target="settings">
+                    <i class="fas fa-sliders"></i> <span>Settings</span>
+                </div>
+            </nav>
+
+            <div class="pro-card">
+                <p>Unlock the Vibe</p>
+                <button class="btn-pro">Go Pro</button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            <!-- TOP BAR -->
+            <header class="top-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+                <div class="user-actions">
+                    <div class="icon-btn-container">
+                        <i class="far fa-bell icon-btn"></i>
+                        <span class="notification-dot"></span>
+                    </div>
+                    <div class="profile">
+                        <img src="https://i.pravatar.cc/100?u=zenith" alt="User Avatar">
+                        <div class="profile-info">
+                            <span class="user-name">Alex J.</span>
+                            <span class="user-role">Super Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 1. OVERVIEW VIEW -->
+            <section class="view active" id="overview">
+                <div class="header-flex">
+                    <div class="greeting">
+                        <h1>Yo, Alex! 👋</h1>
+                        <p>Here's what's happening with your store today.</p>
+                    </div>
+                    <button class="btn-primary"><i class="fas fa-plus"></i> New Report</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <div class="stat-info">
+                            <p>Total Revenue</p>
+                            <h2>₹4,52,000</h2>
+                            <span class="trend up"><i class="fas fa-arrow-up"></i> 12.5%</span>
+                        </div>
+                        <i class="fas fa-wallet bg-icon"></i>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-info">
+                            <p>Active Users</p>
+                            <h2>12.8k</h2>
+                            <span class="trend up"><i class="fas fa-arrow-up"></i> 5.2%</span>
+                        </div>
+                        <i class="fas fa-users bg-icon"></i>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-info">
+                            <p>Bounce Rate</p>
+                            <h2>24.1%</h2>
+                            <span class="trend down"><i class="fas fa-arrow-down"></i> 2.1%</span>
+                        </div>
+                        <i class="fas fa-fire bg-icon"></i>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-box glass main-chart">
+                        <h3>Performance Graph</h3>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    <div class="recent-table glass">
+                        <h3>Recent Transactions</h3>
+                        <table id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- JS Populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. ANALYTICS VIEW -->
+            <section class="view" id="analytics">
+                <div class="header-flex">
+                    <h1>Real-time Analytics 📈</h1>
+                </div>
+                <div class="analytics-grid">
+                    <div class="chart-box glass">
+                        <h3>Traffic Sources</h3>
+                        <canvas id="trafficChart"></canvas>
+                    </div>
+                    <div class="chart-box glass">
+                        <h3>Device Usage</h3>
+                        <canvas id="deviceChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. CUSTOMERS VIEW -->
+            <section class="view" id="customers">
+                <div class="header-flex">
+                    <h1>Customer Directory 👥</h1>
+                    <div class="filter-box">
+                        <input type="text" id="customerSearch" class="glass-input" placeholder="Search by name...">
+                    </div>
+                </div>
+                <div class="full-table-container glass">
+                    <table id="customerFullTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email Address</th>
+                                <th>Total Spent</th>
+                                <th>Tier</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerList">
+                            <!-- JS Populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 4. MESSAGES VIEW -->
+            <section class="view" id="messages">
+                <div class="header-flex">
+                    <h1>Inbox 💬</h1>
+                    <span class="badge">4 New</span>
+                </div>
+                <div class="messages-list glass">
+                    <!-- Messages are styled in CSS and can be dynamic -->
+                    <div class="msg-item">
+                        <img src="https://i.pravatar.cc/50?u=1" alt="">
+                        <div class="msg-body">
+                            <h4>Sarah Jenkins</h4>
+                            <p>The new campaign design is absolutely fire! 🔥</p>
+                        </div>
+                        <span class="msg-time">Just now</span>
+                    </div>
+                    <div class="msg-item">
+                        <img src="https://i.pravatar.cc/50?u=2" alt="">
+                        <div class="msg-body">
+                            <h4>Jordan T.</h4>
+                            <p>Can we jump on a quick call for the Q4 strategy?</p>
+                        </div>
+                        <span class="msg-time">45m ago</span>
+                    </div>
+                    <div class="msg-item">
+                        <img src="https://i.pravatar.cc/50?u=3" alt="">
+                        <div class="msg-body">
+                            <h4>Marketing Bot</h4>
+                            <p>Weekly automation report is ready for review.</p>
+                        </div>
+                        <span class="msg-time">2h ago</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. SETTINGS VIEW -->
+            <section class="view" id="settings">
+                <div class="header-flex">
+                    <h1>Settings ⚙️</h1>
+                </div>
+                <div class="settings-card glass">
+                    <div class="setting-group">
+                        <h3>Account Preferences</h3>
+                        <div class="setting-row">
+                            <label>Admin Username</label>
+                            <input type="text" class="glass-input" value="Alex_Zenith_Admin">
+                        </div>
+                        <div class="setting-row">
+                            <label>Email Notifications</label>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label>Public Profile</label>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h3>Security</h3>
+                        <button class="btn-secondary">Reset Password</button>
+                        <button class="btn-secondary">Two-Factor Auth</button>
+                    </div>
+                    <hr class="divider">
+                    <button class="btn-primary">Save All Changes</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
